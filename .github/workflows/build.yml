@@ -6,11 +6,11 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    container:
-      image: unityci/editor:2022.3.62f3-android-4
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Build Android
         uses: game-ci/unity-builder@v4
@@ -19,11 +19,12 @@ jobs:
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
           UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
         with:
-          buildTarget: Android
+          targetPlatform: Android
+          unityVersion: 2022.3.62f3
           projectPath: .
-          outputPath: Builds
-          androidApkPerCpuArchitecture: false
+          buildsPath: Builds
           allowDirtyBuild: true
+          runAsHostUser: true
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
